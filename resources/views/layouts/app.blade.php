@@ -20,7 +20,7 @@
 	{{-- Fonts --}}
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 
 	{{-- Styles --}}
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -72,9 +72,18 @@
 	@include('partials.cart-drawer')
 	@endif
 
+	{{-- Błyskawice w tle --}}
+	<div class="storm-flash" aria-hidden="true"></div>
+	<canvas class="storm-bolt" aria-hidden="true"></canvas>
+
+	{{-- Strona główna: wejście z czerni --}}
+	@if (is_front_page())
+	<div class="storm-intro" aria-hidden="true"></div>
+	@endif
+
   @if (!empty($site_overlay_video['url']))
     <video
-      class="fixed inset-0 z-[9999] w-full h-full object-cover pointer-events-none mix-blend-screen opacity-20 motion-reduce:hidden"
+      class="storm-rain fixed inset-0 z-[9999] w-full h-full object-cover pointer-events-none mix-blend-color-dodge motion-reduce:hidden"
       autoplay
       muted
       loop

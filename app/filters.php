@@ -141,7 +141,7 @@ add_filter('woocommerce_add_to_cart_fragments', function ($fragments) {
     <a href="<?php echo esc_url(wc_get_cart_url()); ?>" @click.prevent="window.dispatchEvent(new CustomEvent('cart-open'))" class="relative hover:opacity-80 transition-opacity cart-custom-location-desktop">
         <img src="<?php echo get_template_directory_uri(); ?>/resources/images/cart.svg" alt="Koszyk" />
         <?php if (WC()->cart && WC()->cart->get_cart_contents_count() > 0) : ?>
-            <span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full cart-count">
+            <span class="absolute -top-2 -right-2 bg-primary text-on-primary text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full cart-count">
                 <?php echo WC()->cart->get_cart_contents_count(); ?>
             </span>
         <?php endif; ?>

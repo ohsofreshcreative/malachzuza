@@ -9,8 +9,7 @@ document.querySelectorAll('.b-counter [data-counter-date]').forEach((counter) =>
     Number.isNaN(endTime) ||
     !daysElement ||
     !hoursElement ||
-    !minutesElement ||
-    !secondsElement
+    !minutesElement
   ) return;
 
   let intervalId;
@@ -26,7 +25,7 @@ document.querySelectorAll('.b-counter [data-counter-date]').forEach((counter) =>
     daysElement.textContent = String(days);
     hoursElement.textContent = String(hours).padStart(2, '0');
     minutesElement.textContent = String(minutes).padStart(2, '0');
-    secondsElement.textContent = String(seconds).padStart(2, '0');
+    if (secondsElement) secondsElement.textContent = String(seconds).padStart(2, '0');
 
     if (remainingMilliseconds === 0 && intervalId) {
       window.clearInterval(intervalId);

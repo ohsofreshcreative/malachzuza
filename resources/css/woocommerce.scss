@@ -34,7 +34,7 @@
 			&.active a,
 			&:hover a {
 				background-color: var(--color-primary);
-				color: #FFF;
+				color: var(--color-on-primary);
 			}
 		}
 
@@ -91,8 +91,8 @@
 	.checkout-button {
 		font-family: var(--btns-font);
 		font-size: var(--btns-fontsize) !important;
-		font-weight: 500;
-		color: #FFF !important;
+		font-weight: 600;
+		color: var(--color-on-primary) !important;
 		background-color: var(--color-primary) !important;
 		border: 1px solid var(--color-primary) !important;
 		border-radius: var(--btns-radius);
@@ -194,7 +194,7 @@ bdi span {
 	}
 
 	.__separator {
-		color: var(--color-secondary);
+		color: var(--color-secondary-300);
 	}
 
 	@media (max-width: 768px) {
@@ -356,8 +356,8 @@ input[type="number"] {
 			transition: all 0.2s ease-in-out !important;
 
 			color: var(--color-primary) !important;
-			background-color: #FFF !important;
-			border: 1px solid #E2E8F0 !important;
+			background-color: var(--color-background-dark) !important;
+			border: 1px solid var(--color-secondary) !important;
 
 			&:hover:not(.current):not(.dots) {
 				background-color: var(--color-secondary-hover) !important;
@@ -375,7 +375,7 @@ input[type="number"] {
 			&.current {
 				background-color: var(--color-primary) !important;
 				border-color: var(--color-primary) !important;
-				color: #FFF !important;
+				color: var(--color-on-primary) !important;
 			}
 		}
 	}
@@ -385,7 +385,7 @@ input[type="number"] {
 .woocommerce-product-gallery {
 
 	.flex-viewport {
-		background-color: #FFF !important;
+		background-color: var(--color-background-dark) !important;
 		border-radius: 12px;
 		height: 520px !important;
 
@@ -399,7 +399,7 @@ input[type="number"] {
 	}
 
 	.woocommerce-product-gallery__image {
-		background-color: #FFF !important;
+		background-color: var(--color-background-dark) !important;
 		display: flex !important;
 		align-items: center !important;
 		justify-content: center !important;
@@ -468,7 +468,7 @@ input[type="number"] {
 
 				&:hover,
 				&.flex-active {
-					border-color: var(--color-secondary) !important;
+					border-color: var(--color-primary) !important;
 					opacity: 0.9;
 				}
 			}
@@ -481,8 +481,8 @@ input[type="number"] {
 		transform: translateY(-50%);
 		width: 32px;
 		height: 32px;
-		background: #FFF;
-		border: 1px solid #E2E8F0;
+		background: var(--color-background-dark);
+		border: 1px solid var(--color-secondary);
 		border-radius: 50%;
 		display: flex;
 		align-items: center;
@@ -544,9 +544,9 @@ input[type="number"] {
 }
 
 .woo-variation-swatches .variable-items-wrapper .variable-item:not(.radio-variable-item).selected {
-	-webkit-box-shadow: 0px 0px 0px 2px var(--color-secondary) !important;
-	box-shadow: 0px 0px 0px 2px var(--color-secondary) !important;
-	background-color: var(--color-secondary-50) !important;
+	-webkit-box-shadow: 0px 0px 0px 2px var(--color-primary) !important;
+	box-shadow: 0px 0px 0px 2px var(--color-primary) !important;
+	background-color: var(--color-secondary) !important;
 }
 
 /* Pole koloru RAL ma własny combobox (ral-search.js) zamiast siatki swatchy z woo-variation-swatches -
@@ -932,8 +932,8 @@ input[type="number"] {
 .woocommerce form.checkout_coupon,
 .woocommerce form.login,
 .woocommerce form.register {
-	background-color: #FFFFFF !important;
-	border: 1px solid #E2E8F0 !important;
+	background-color: var(--color-background-dark) !important;
+	border: 1px solid rgb(var(--primary) / 0.25) !important;
 	border-radius: 12px !important;
 	padding: 24px !important;
 }
@@ -941,10 +941,10 @@ input[type="number"] {
 .woocommerce form .form-row .input-text,
 .woocommerce form .form-row select,
 :where(.woocommerce) .select2-container .select2-selection--single .select2-selection__rendered {
-	background-color: #FFFFFF !important;
-	border: 1px solid #E2E8F0 !important;
+	background-color: rgb(0 0 0 / 0.3) !important;
+	border: 1px solid rgb(var(--primary) / 0.25) !important;
 	border-radius: 8px !important;
-	color: #0F172A !important;
+	color: var(--text-body) !important;
 	padding: 12px 16px !important;
 
 	&:focus {
@@ -1070,8 +1070,8 @@ body.woocommerce-checkout {
 		width: 100% !important;
 		border-collapse: collapse !important;
 		margin: 24px 0 !important;
-		background: #FFF;
-		border: 1px solid #E2E8F0;
+		background: var(--color-background-dark);
+		border: 1px solid rgb(var(--primary) / 0.25);
 		border-radius: 12px;
 		overflow: hidden;
 		box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
@@ -1080,10 +1080,10 @@ body.woocommerce-checkout {
 
 		tr {
 			transition: background-color 0.2s ease-in-out;
-			border-bottom: 1px solid #F1F5F9;
+			border-bottom: 1px solid rgb(var(--primary) / 0.25);
 
 			&:hover:not(.table-group-header) {
-				background-color: #F8FAFC;
+				background-color: var(--color-secondary-800);
 			}
 
 			&:last-child {
@@ -1094,23 +1094,23 @@ body.woocommerce-checkout {
 		td {
 			padding: 14px 20px !important;
 			font-size: 14px !important;
-			color: #1E293B;
+			color: var(--text-body);
 			line-height: 1.5;
 
 			&:first-child {
 				font-weight: 500;
-				color: #64748B;
+				color: var(--color-secondary-200);
 				width: 45%;
 			}
 
 			&:last-child {
-				color: #0F172A;
+				color: var(--text-body);
 				font-weight: 600;
 			}
 		}
 
 		tr.table-group-header {
-			background-color: #F8FAFC !important;
+			background-color: var(--color-secondary-800) !important;
 
 			td {
 				color: var(--color-primary) !important;
@@ -1119,7 +1119,7 @@ body.woocommerce-checkout {
 				text-transform: uppercase !important;
 				letter-spacing: 0.05em !important;
 				width: 100% !important;
-				border-bottom: 1px solid #E2E8F0 !important;
+				border-bottom: 1px solid rgb(var(--primary) / 0.25) !important;
 				padding: 10px 20px !important;
 			}
 		}
@@ -1428,8 +1428,8 @@ body.woocommerce-checkout {
 }
 
 .woocommerce-MyAccount-navigation {
-	background: #FFFFFF !important;
-	border: 1px solid #E2E8F0 !important;
+	background: var(--color-background-dark) !important;
+	border: 1px solid rgb(var(--primary) / 0.25) !important;
 	border-radius: 12px !important;
 	overflow: hidden !important;
 	position: sticky !important;
@@ -1448,7 +1448,7 @@ body.woocommerce-checkout {
 
 	li {
 		margin: 0 !important;
-		border-bottom: 1px solid #E2E8F0 !important;
+		border-bottom: 1px solid rgb(var(--primary) / 0.25) !important;
 
 		&:last-child {
 			border-bottom: none !important;
@@ -1459,21 +1459,21 @@ body.woocommerce-checkout {
 		display: flex !important;
 		align-items: center !important;
 		padding: 13px 20px !important;
-		color: #64748B !important;
+		color: var(--color-secondary-100) !important;
 		font-size: 14px !important;
 		font-weight: 500 !important;
 		text-decoration: none !important;
 		transition: color 0.2s, background 0.2s !important;
 
 		&:hover {
-			color: #0F172A !important;
-			background: #F8FAFC !important;
+			color: var(--text-body) !important;
+			background: var(--color-secondary-800) !important;
 		}
 	}
 
 	.woocommerce-MyAccount-navigation-link.is-active a {
 		color: var(--color-primary) !important;
-		background: rgba(249, 152, 0, 0.08) !important;
+		background: rgb(var(--primary) / 0.08) !important;
 		font-weight: 600 !important;
 		border-left: 3px solid var(--color-primary) !important;
 	}
@@ -1485,24 +1485,24 @@ body.woocommerce-checkout {
 }
 
 .woocommerce-MyAccount-content {
-	background: #FFFFFF !important;
-	border: 1px solid #E2E8F0 !important;
+	background: var(--color-background-dark) !important;
+	border: 1px solid rgb(var(--primary) / 0.25) !important;
 	border-radius: 12px !important;
 	padding: 32px !important;
-	color: #334155 !important;
+	color: var(--text-body) !important;
 
 	@media (max-width: 767px) {
 		padding: 20px !important;
 	}
 
 	p {
-		color: #64748B !important;
+		color: var(--color-secondary-100) !important;
 		font-size: 15px !important;
 		line-height: 1.7 !important;
 		margin-bottom: 16px !important;
 
 		strong {
-			color: #0F172A !important;
+			color: var(--text-body) !important;
 			font-weight: 600 !important;
 		}
 
@@ -1519,18 +1519,18 @@ body.woocommerce-checkout {
 
 	h2,
 	h3 {
-		color: #0F172A !important;
+		color: var(--text-body) !important;
 		font-weight: 700 !important;
 		margin-bottom: 20px !important;
 		padding-bottom: 12px !important;
-		border-bottom: 2px solid #E2E8F0 !important;
+		border-bottom: 2px solid rgb(var(--primary) / 0.25) !important;
 	}
 
 	table.woocommerce-orders-table,
 	table.shop_table {
 		width: 100% !important;
-		background: #FFFFFF !important;
-		border: 1px solid #E2E8F0 !important;
+		background: var(--color-background-dark) !important;
+		border: 1px solid rgb(var(--primary) / 0.25) !important;
 		border-radius: 10px !important;
 		overflow: hidden !important;
 		border-collapse: separate !important;
@@ -1538,26 +1538,26 @@ body.woocommerce-checkout {
 		margin-bottom: 0 !important;
 
 		thead th {
-			background: #F8FAFC !important;
-			color: #0F172A !important;
+			background: var(--color-secondary-800) !important;
+			color: var(--text-body) !important;
 			font-size: 12px !important;
 			text-transform: uppercase !important;
 			letter-spacing: 0.05em !important;
 			padding: 14px 18px !important;
-			border-bottom: 1px solid #E2E8F0 !important;
+			border-bottom: 1px solid rgb(var(--primary) / 0.25) !important;
 			font-weight: 700 !important;
 		}
 
 		tbody tr:hover td {
-			background: #F1F5F9 !important;
+			background: var(--color-secondary-800) !important;
 		}
 
 		tbody td {
 			padding: 14px 18px !important;
-			color: #64748B !important;
+			color: var(--color-secondary-100) !important;
 			font-size: 14px !important;
 			vertical-align: middle !important;
-			border-bottom: 1px solid #E2E8F0 !important;
+			border-bottom: 1px solid rgb(var(--primary) / 0.25) !important;
 
 			a {
 				font-weight: 600 !important;
@@ -1570,8 +1570,8 @@ body.woocommerce-checkout {
 		}
 
 		mark.order-status {
-			background: #F1F5F9 !important;
-			color: #334155 !important;
+			background: var(--color-secondary-800) !important;
+			color: var(--text-body) !important;
 			border-radius: 6px !important;
 			padding: 4px 10px !important;
 			font-size: 12px !important;
@@ -1585,7 +1585,7 @@ body.woocommerce-checkout {
 
 			&.on-hold,
 			&.pending {
-				background: rgba(249, 152, 0, 0.12) !important;
+				background: rgb(var(--primary) / 0.12) !important;
 				color: var(--color-primary) !important;
 			}
 
@@ -1599,8 +1599,8 @@ body.woocommerce-checkout {
 	}
 
 	.woocommerce-Address {
-		background: #FFFFFF !important;
-		border: 1px solid #E2E8F0 !important;
+		background: var(--color-background-dark) !important;
+		border: 1px solid rgb(var(--primary) / 0.25) !important;
 		border-radius: 10px !important;
 		padding: 24px !important;
 
@@ -1610,7 +1610,7 @@ body.woocommerce-checkout {
 		}
 
 		address {
-			color: #64748B !important;
+			color: var(--color-secondary-100) !important;
 			font-style: normal !important;
 			line-height: 1.8 !important;
 		}
@@ -1619,7 +1619,7 @@ body.woocommerce-checkout {
 	.woocommerce-EditAccountForm,
 	.woocommerce-address-fields {
 		label {
-			color: #64748B !important;
+			color: var(--color-secondary-100) !important;
 			font-size: 13px !important;
 			font-weight: 600 !important;
 			text-transform: uppercase !important;
@@ -1632,21 +1632,21 @@ body.woocommerce-checkout {
 		input[type="tel"],
 		select,
 		textarea {
-			background: #FFFFFF !important;
-			border: 1px solid #E2E8F0 !important;
+			background: var(--color-background-dark) !important;
+			border: 1px solid rgb(var(--primary) / 0.25) !important;
 			border-radius: 8px !important;
-			color: #0F172A !important;
+			color: var(--text-body) !important;
 			padding: 12px 16px !important;
 			font-size: 15px !important;
 
 			&:focus {
 				border-color: var(--color-primary) !important;
 				outline: none !important;
-				box-shadow: 0 0 0 3px rgba(249, 152, 0, 0.12) !important;
+				box-shadow: 0 0 0 3px rgb(var(--primary) / 0.12) !important;
 			}
 
 			&::placeholder {
-				color: #94A3B8 !important;
+				color: var(--color-secondary-300) !important;
 			}
 		}
 	}
@@ -1654,7 +1654,7 @@ body.woocommerce-checkout {
 	.button,
 	button[type="submit"] {
 		background: var(--color-primary) !important;
-		color: #FFFFFF !important;
+		color: var(--color-on-primary) !important;
 		border: none !important;
 		border-radius: 8px !important;
 		padding: 12px 28px !important;

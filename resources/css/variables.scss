@@ -61,7 +61,7 @@
 
 ::selection {
 	background: var(--color-primary-400);
-	color: var(--color-primary-900);
+	color: var(--color-on-primary);
 }
 
 /* 
@@ -84,30 +84,203 @@ html {
 html,
 body {
 	overflow-x: clip;
-	background-color: var(--bg);
 	color: var(--text-body);
 	font-size: 16px;
 }
 
-/*--- TEKSTURA STRONY ---*/
+/* Kolor tylko na html - tło na body zasłoniłoby teksturę (z-index: -1). */
+html {
+	background-color: var(--bg);
+}
 
+/*--- TEKSTURA MURU W TLE ---*/
+
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -2;
+	background: url('@images/bg-malach.jpg') center / cover no-repeat;
+	opacity: 0.06;
+	pointer-events: none;
+}
+
+/* Przyciemnienie całego tła (mur + mgła), pod treścią. Im wyższe krycie, tym ciemniej. */
 body::after {
 	content: '';
 	position: fixed;
 	inset: 0;
-	z-index: 9998;
-	background: url('@images/bg-malach.jpg') center / cover no-repeat;
-	opacity: 0.25;
-	mix-blend-mode: soft-light;
+	z-index: -2;
+	background: rgb(0 0 0 / 0.3);
 	pointer-events: none;
+}
+
+/*--- MGŁA W TLE STRONY GŁÓWNEJ ---*/
+
+/* Dwie warstwy dymu płynące w przeciwne strony. Siła = --fog, screen usuwa czarne tło grafiki. */
+.home #app::before,
+.home #app::after {
+	content: '';
+	position: fixed;
+	z-index: -2;
+	aspect-ratio: 8 / 5;
+	background: url('@images/fog.webp') center / 100% 100% no-repeat;
+	opacity: var(--fog);
+	translate: var(--fog-x, 0) var(--fog-y, 0); /* ruch za kursorem - storm.js */
+	mix-blend-mode: screen;
+	pointer-events: none;
+}
+
+.home #app::before {
+	--fog: 0.1;
+	top: 42%;
+	left: 30%;
+	width: max(135vw, 180vh);
+	transform: translate(-50%, -50%) rotate(-10deg);
+	animation: fog-front 18s ease-in-out infinite alternate;
+}
+
+.home #app::after {
+	--fog: 0.07;
+	top: 80%;
+	left: 85%;
+	width: max(120vw, 160vh);
+	transform: translate(-50%, -50%) rotate(170deg) scaleX(-1);
+	animation: fog-back 24s ease-in-out infinite alternate;
+}
+
+@keyframes fog-front {
+	from {
+		transform: translate(-50%, -50%) translate(-9vw, 4vh) rotate(-16deg);
+	}
+
+	to {
+		transform: translate(-50%, -50%) translate(11vw, -7vh) rotate(-2deg) scale(1.2);
+	}
+}
+
+@keyframes fog-back {
+	from {
+		transform: translate(-50%, -50%) translate(10vw, 5vh) rotate(177deg) scaleX(-1);
+	}
+
+	to {
+		transform: translate(-50%, -50%) translate(-12vw, -7vh) rotate(161deg) scale(-1.18, 1.18);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home #app::before,
+	.home #app::after {
+		animation: none;
+	}
+}
+
+/*--- BŁYSKAWICE W TLE ---*/
+
+/* Krycie, miejsce, wielkość i częstotliwość błysku ustawia storm.js. */
+.storm-flash {
+	--flash-color: 150 138 255; /* niebiesko-fioletowe światło błyskawicy */
+	position: fixed;
+	inset: 0;
+	z-index: -2;
+	background:
+		radial-gradient(calc(33vw * var(--flash-size, 1)) calc(51vh * var(--flash-size, 1)) at var(--flash-x, 31%) var(--flash-y, 35%), rgb(var(--flash-color) / 0.4), rgb(var(--flash-color) / 0.14) 50%, transparent),
+		url('@images/bg-malach.jpg') center / cover no-repeat;
+	mask-image: radial-gradient(calc(max(55vw, 60vh) * var(--flash-size, 1)) calc(85vh * var(--flash-size, 1)) at var(--flash-x, 31%) var(--flash-y, 35%), #000, rgb(0 0 0 / 0.86) 20%, rgb(0 0 0 / 0.59) 40%, rgb(0 0 0 / 0.29) 60%, rgb(0 0 0 / 0.08) 80%, transparent);
+	mix-blend-mode: screen;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Rozgałęziony piorun rysowany przy co którymś błysku (storm.js).
+   Leży nad przyciemnieniem tła (-2), żeby rdzeń był biały, ale pod treścią. */
+.storm-bolt {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/*--- WEJŚCIE NA STRONĘ GŁÓWNĄ ---*/
+
+/* Kolejność: sam deszcz, okładka z mgły, logo i treść. Całość trwa poniżej 2 s. */
+.storm-intro {
+	position: fixed;
+	inset: 0;
+	z-index: 9998; /* tuż pod filmem z deszczem (9999) */
+	background: var(--bg);
+	opacity: 0;
+	pointer-events: none;
+	animation: storm-intro 0.9s ease-out 0.4s backwards;
+}
+
+.home .b-content--hero {
+	.order1 {
+		animation: storm-cover 1.1s ease-out 0.5s backwards;
+	}
+
+	.order2 > * {
+		animation: storm-content 0.6s ease-out 0.9s backwards;
+	}
+
+	.order2 > :nth-child(2) {
+		animation-delay: 1s;
+	}
+
+	.order2 > :nth-child(3) {
+		animation-delay: 1.1s;
+	}
+
+	.order2 > :nth-child(4) {
+		animation-delay: 1.2s;
+	}
+
+	.order2 > :nth-child(n + 5) {
+		animation-delay: 1.3s;
+	}
+}
+
+@keyframes storm-intro {
+	from {
+		opacity: 1;
+	}
+}
+
+@keyframes storm-cover {
+	from {
+		opacity: 0;
+		filter: blur(24px);
+		transform: scale(1.06);
+	}
+}
+
+@keyframes storm-content {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.storm-intro,
+	.home .b-content--hero .order1,
+	.home .b-content--hero .order2 > * {
+		animation: none;
+	}
 }
 
 /*--- !ROOT ---*/
 
 :root {
-	--header: "Open Sans", sans-serif;
-	--txt: 'Open Sans', sans-serif;
-	--btns-font: 'Open Sans', sans-serif;
+	--header: "Montserrat", sans-serif;
+	--txt: 'Montserrat', sans-serif;
+	--btns-font: 'Montserrat', sans-serif;
 
 	--smt: 88px;
 	--spt: 88px;
@@ -135,7 +308,7 @@ body::after {
 
 	--btns-fontsize: 16px;
 	--btns-radius: 16px;
-	--btns-padding: 24px 48px;
+	--btns-padding: 16px 32px;
 
 	--footer-py: 112px 0 104px;
 }
@@ -258,6 +431,13 @@ body::after {
 	gap: var(--section-gap);
 }
 
+/*--- kreskowana linia nad sekcją ---*/
+.section-line {
+	border-top: 2px dashed var(--color-secondary);
+	border-image: repeating-linear-gradient(90deg, var(--color-secondary) 0 2px, transparent 2px 4px) 2;
+	padding-top: var(--smt);
+}
+
 .section-white {
 	background-color: #fff;
 	padding: var(--smt) 0;
@@ -295,11 +475,11 @@ body::after {
 	ul,
 	ul li,
 	a {
-		color: #fff;
+		color: var(--color-on-primary);
 	}
 }
 
-/*--- niebieskie ---*/
+/*--- jasny akcent ---*/
 .section-primary {
 	background: var(--color-primary);
 	padding: var(--smt) 0;
@@ -323,11 +503,11 @@ body::after {
 	ul,
 	ul li,
 	a {
-		color: #fff !important;
+		color: var(--color-on-primary) !important;
 	}
 }
 
-/*--- rozowe ---*/
+/*--- grafitowe ---*/
 .section-secondary {
 	background: var(--color-secondary-700);
 	padding: var(--smt) 0;
@@ -410,6 +590,7 @@ body::after {
 
 	.btn-primary {
 		background: var(--color-secondary);
+		color: #fff;
 	}
 
 	.btn-primary:hover {
@@ -418,7 +599,7 @@ body::after {
 }
 
 .section-dark {
-	background: #001027;
+	background: var(--bg-dark);
 	padding: var(--smt) 0;
 
 	h1,
@@ -632,13 +813,13 @@ h6,
 }
 
 .b-shadow {
-	box-shadow: 0px 8px 16px 0px rgb(20, 45, 74, 0.15);
+	box-shadow: 0px 8px 16px 0px rgb(0 0 0 / 0.35);
 	transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 .b-shadow:hover {
 	transform: translateY(-1px);
-	box-shadow: 0px 4px 8px 0px rgba(20, 45, 74, 0.35);
+	box-shadow: 0px 4px 8px 0px rgb(0 0 0 / 0.5);
 }
 
 /*--- !BUTTONS ---*/
@@ -646,7 +827,7 @@ h6,
 .btn {
 	font-family: var(--btns-font);
 	font-size: var(--btns-fontsize);
-	font-weight: 400;
+	font-weight: 600;
 	color: #fff;
 	background: transparent;
 	border: 1px solid transparent;
@@ -664,13 +845,13 @@ h6,
 .btn-primary {
 	background-color: var(--color-primary);
 	border-color: var(--color-primary);
-	color: #fff;
+	color: var(--color-on-primary);
 }
 
 .btn-primary:hover {
 	background-color: var(--color-primary-hover);
 	border-color: var(--color-primary-hover);
-	color: #fff;
+	color: var(--color-on-primary);
 }
 
 .btn-secondary {
@@ -688,7 +869,7 @@ h6,
 .btn-white {
 	background-color: #FFF;
 	border-color: #FFF;
-	color: var(--color-primary);
+	color: var(--color-on-primary);
 }
 
 .btn-white:hover {
@@ -713,7 +894,7 @@ h6,
 }
 
 .btn-underline:hover {
-	color: var(--color-secondary-hover);
+	color: var(--color-primary-hover);
 }
 
 .btn-underline:hover::after {
@@ -729,7 +910,7 @@ h6,
 
 .btn-outline-primary:hover {
 	background-color: var(--color-primary);
-	color: #fff;
+	color: var(--color-on-primary);
 }
 
 .btn-outline-secondary {
@@ -746,13 +927,14 @@ h6,
 .btn-primary-small {
 	background-color: var(--color-primary);
 	border-color: var(--color-primary);
+	color: var(--color-on-primary);
 	padding: 8px 24px;
 }
 
 .btn-primary-small:hover {
 	background-color: var(--color-primary-hover);
 	border-color: var(--color-primary-hover);
-	color: #fff;
+	color: var(--color-on-primary);
 }
 
 
@@ -777,7 +959,7 @@ h6,
 
 .btn-outline-primary-small:hover {
 	background-color: var(--color-primary);
-	color: #fff;
+	color: var(--color-on-primary);
 }
 
 .pointer {
@@ -829,7 +1011,7 @@ h6,
 
 .fixed-top.scrollDown {
 	background-color: #fff !important;
-	box-shadow: 0 3px 5px rgba(27, 106, 23, 0.2) !important;
+	box-shadow: 0 3px 5px rgb(0 0 0 / 0.2) !important;
 }
 
 .fixed-top.scrollDown .nav-link {
@@ -848,7 +1030,7 @@ h6,
 	}
 
 	li a:hover {
-		color: var(--color-primary-200);
+		color: var(--color-secondary-300);
 	}
 }
 
@@ -998,21 +1180,21 @@ h6,
 		border: 1px solid var(--color-primary);
 		background: var(--color-primary-50);
 		padding: 12px 24px;
-		color: var(--color-primary-800);
+		color: var(--color-on-primary);
 		font-weight: 600;
 		cursor: pointer;
 		transition: all 0.2s ease-out;
 	}
 
 	.contact-form__radio label:has(input:checked) {
-		background: var(--color-primary);
+		background: var(--color-secondary);
 		color: #fff;
 	}
 
 	input[type='submit'] {
 		font-size: 16px;
 		background: var(--color-primary);
-		color: #fff;
+		color: var(--color-on-primary);
 		padding: var(--btns-padding);
 		display: inline-block;
 		transition: all 0.2s ease-out;
@@ -1027,7 +1209,8 @@ h6,
 	}
 
 	input[type='submit']:hover {
-		color: #fff;
+		background: var(--color-primary-hover);
+		color: var(--color-on-primary);
 		transition: all 0.2s ease-out;
 		border: 1px solid transparent;
 	}
@@ -1132,12 +1315,12 @@ h6,
 
 	.__tab:hover {
 		transition: all 0.3s;
-		background-color: var(--color-primary-light);
+		background-color: var(--color-secondary);
 	}
 
 	.active {
 		background-color: var(--color-primary-500);
-		color: #FFF;
+		color: var(--color-on-primary);
 	}
 }
 
@@ -1330,8 +1513,7 @@ article.post:hover {
 
 .footer {
 	position: relative;
-	background: linear-gradient(110deg, var(--bg-dark) 0%, var(--color-primary-dark) 100%);
-	color: var(--color-primary-100);
+	color: var(--color-secondary-50);
 
 	strong {
 		display: block;
@@ -1438,28 +1620,24 @@ article.post:hover {
 
 	.footer-bottom {
 		position: relative;
-		border-top: 1px solid var(--color-primary);
 
 		.__bottom-wrapper {
 			display: flex;
-			justify-content: center;
+			justify-content: space-between;
 			align-items: center;
 			gap: 36px;
 			min-height: 104px;
-			font-size: 13px;
 		}
 
 		.__credit {
 			display: flex;
 			align-items: center;
-			gap: 12px;
-			padding-left: 36px;
-			border-left: 1px solid var(--color-primary);
+			gap: 24px;
 		}
 
 		.oh {
 			display: block;
-			width: 88px;
+			width: 112px;
 			height: auto;
 		}
 	}
@@ -1514,11 +1692,6 @@ footer {
 				padding-top: 28px !important;
 				padding-bottom: 28px !important;
 				text-align: center;
-			}
-
-			.__credit {
-				padding-left: 0;
-				border-left: 0;
 			}
 		}
 	}

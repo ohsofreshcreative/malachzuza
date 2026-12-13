@@ -6,7 +6,7 @@ remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_lo
 @endphp
 
 @if (!empty($product))
-<li class="bg-white b-shadow radius p-8 h-full">
+<li class="bg-background-dark border border-secondary b-shadow radius p-8 h-full">
 
 	@php
 	do_action('woocommerce_before_shop_loop_item');
@@ -33,7 +33,7 @@ remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_lo
 			@endif
 		</div>
 
-		<p class="btn btn-underline group-hover:text-secondary!">Zobacz</p>
+		<p class="btn btn-underline group-hover:text-primary-hover!">Zobacz</p>
 
 	</a>
 

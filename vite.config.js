@@ -6,11 +6,11 @@ import path from 'path'
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const wpOrigin = env.WP_HOME || 'http://malachzuza.local'
+  const wpOrigin = env.WP_HOME || 'http://malach.local'
 
   return {
     server: {
-      host: 'malachzuza.local',
+      host: 'malach.local',
       port: 6004,
       strictPort: true,
       cors: true,
@@ -22,13 +22,13 @@ export default defineConfig(({ command, mode }) => {
       },
       hmr: {
         protocol: 'ws',
-        host: 'malachzuza.local',
+        host: 'malach.local',
         port: 6004,
       },
     },
 
     base: command === 'build'
-      ? '/wp-content/themes/malachzuza/public/build/'
+      ? '/wp-content/themes/malach/public/build/'
       : '/build/',
 
     plugins: [

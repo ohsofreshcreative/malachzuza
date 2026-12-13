@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $product;
 
 if ( wc_product_sku_enabled() && $product->get_sku() ) : ?>
-	<span class="sku_wrapper block text-sm text-gray-500 mb-2"><span class="sku"><?php echo esc_html( $product->get_sku() ); ?></span></span>
+	<span class="sku_wrapper block text-sm text-secondary-200 mb-2"><span class="sku"><?php echo esc_html( $product->get_sku() ); ?></span></span>
 <?php endif;
 
 the_title( '<h1 class="product_title entry-title text-h4">', '</h1>' );

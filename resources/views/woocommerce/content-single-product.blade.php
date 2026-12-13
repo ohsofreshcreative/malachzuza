@@ -57,7 +57,7 @@ return;
 
 	</div>
 
-	<div class="w-full mt-16 pt-16 border-t border-gray-100 !float-none !clear-both">
+	<div class="w-full mt-16 pt-16 border-t border-secondary !float-none !clear-both">
 		@php
 		/**
 		* Hook: woocommerce_after_single_product_summary.
@@ -70,12 +70,12 @@ return;
 	</div>
 
 	@if (!empty($product_faq))
-	<section class="b-faq relative left-1/2 w-screen -translate-x-1/2 bg-white -smt section-py">
+	<section class="b-faq relative left-1/2 w-screen -translate-x-1/2 bg-background-dark -smt section-py">
 		<div class="__wrapper c-main">
 			<h6>Najczęściej zadawane pytania</h6>
 			<div class="tabs-wrapper flex flex-col mt-4">
 				@foreach ($product_faq as $item)
-				<div class="tabs bg-white border border-secondary-100 rounded-xl h-max">
+				<div class="tabs bg-page border border-secondary rounded-xl h-max">
 					<input class="tab-check" type="checkbox" name="radio-product-faq" id="product-faq-check{{ $loop->index }}">
 					<label class="tabs-label flex items-center justify-between" for="product-faq-check{{ $loop->index }}">
 						<div class="flex items-center gap-4">
@@ -83,8 +83,8 @@ return;
 						</div>
 
 						<span class="__icon" aria-hidden="true">
-							<span class="__plus text-secondary">+</span>
-							<span class="__minus text-secondary">−</span>
+							<span class="__plus text-primary">+</span>
+							<span class="__minus text-primary">−</span>
 						</span>
 					</label>
 

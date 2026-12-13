@@ -1474,6 +1474,11 @@
           "color": "rgb(var(--p-hover))"
         },
         {
+          "name": "On (Primary)",
+          "slug": "on-primary",
+          "color": "var(--on-primary)"
+        },
+        {
           "name": "Primary (50)",
           "slug": "primary-50",
           "color": "rgb(var(--p-50))"
@@ -1607,6 +1612,11 @@
           "name": "Page",
           "slug": "page",
           "color": "var(--bg)"
+        },
+        {
+          "name": "Background (Dark)",
+          "slug": "background-dark",
+          "color": "var(--bg-dark)"
         },
         {
           "name": "Primary (Light)",

@@ -69,7 +69,7 @@
 
 	<div class="footer-bottom">
 		<div class="c-main __bottom-wrapper">
-			<p>Copyright ©{{ date('Y') }} {{ get_bloginfo('name') }}. All Rights Reserved</p>
+			<p>Copyright ©{{ date('Y') }} {{ get_bloginfo('name') }}. All rights reserved.</p>
 			<p class="__credit">Designed &amp; Developed by
 				<a target="_blank" rel="nofollow" href="https://www.ohsofresh.pl" title="OhSoFresh"><img class="oh" src="{{ get_template_directory_uri() }}/resources/images/ohsofresh.svg" alt="OhSoFresh"></a>
 			</p>

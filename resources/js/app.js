@@ -22,6 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.b-steps')) import('./blocks/steps');
   if (document.querySelector('.b-catalogues')) import('./blocks/catalogues');
   if (document.querySelector('.b-counter')) import('./blocks/counter');
+  if (document.querySelector('.b-gallery')) import('./blocks/gallery');
+  if (document.querySelector('.storm-flash')) import('./storm');
   if (document.querySelector('[data-ral-picker]')) import('./ral-search');
 });
 

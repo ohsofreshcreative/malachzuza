@@ -45,7 +45,7 @@ class DropdownWalker extends Walker_Nav_Menu
 
             $link_classes = '';
             if ($depth > 0) {
-                $link_classes = 'block rounded-xl px-6 py-4 text-sm text-gray-700 hover:bg-primary hover:!text-white';
+                $link_classes = 'block rounded-xl px-6 py-4 text-sm text-gray-700 hover:bg-primary hover:!text-on-primary';
             } else {
                 $link_classes = 'text-sm font-medium hover:text-indigo-600';
             }

@@ -493,7 +493,7 @@ add_filter('navigation_markup_template', function ($template, $class) {
 
 add_filter('paginate_links_output', function ($output) {
 	$output = str_replace('page-numbers', 'page-numbers inline-flex items-center justify-center w-10 h-10 rounded-full', $output);
-	$output = str_replace('current', 'current bg-primary text-white', $output);
+	$output = str_replace('current', 'current bg-primary text-on-primary', $output);
 	$output = str_replace('prev', 'prev', $output);
 	$output = str_replace('next', 'next', $output);
 	return $output;

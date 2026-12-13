@@ -38,6 +38,12 @@ class Content extends Block
 				'preview_size' => 'thumbnail',
 			])
 			->addText('title', ['label' => 'Tytuł'])
+			->addImage('logo', [
+				'label' => 'Grafika tytułowa',
+				'instructions' => 'Logotyp albumu pod tytułem. Po dodaniu blok przechodzi w układ hero z dużym obrazem.',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
 			->addTextarea('header', [
 				'label' => 'Nagłówek',
 				'rows' => 2,

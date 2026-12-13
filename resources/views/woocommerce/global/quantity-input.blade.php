@@ -28,12 +28,12 @@ $is_hidden = ($max_value && $min_value === $max_value);
         decrement() { if (this.value > this.min) this.value = Math.max(this.min, this.value - this.step); $refs.qtyInput.dispatchEvent(new Event('change', { bubbles: true })) },
         increment() { if (this.value < this.max) this.value = Math.min(this.max, this.value + this.step); $refs.qtyInput.dispatchEvent(new Event('change', { bubbles: true })) }
     }">
-        <div class="flex items-center border-1 border-secondary overflow-hidden radius w-fit h-[66px] select-none bg-white">
+        <div class="flex items-center border-1 border-secondary overflow-hidden radius w-fit h-[66px] select-none bg-background-dark">
 
             {{-- Przycisk Minus --}}
             <button type="button"
                 @click="decrement()"
-                class="px-4 py-2 hover:bg-secondary-50 transition-colors text-primary font-bold text-lg leading-none cursor-pointer h-full flex items-center justify-center border-0 bg-transparent min-w-[40px]">
+                class="px-4 py-2 hover:bg-secondary transition-colors text-primary font-bold text-lg leading-none cursor-pointer h-full flex items-center justify-center border-0 bg-transparent min-w-[40px]">
                 −
             </button>
 
@@ -54,7 +54,7 @@ $is_hidden = ($max_value && $min_value === $max_value);
             {{-- Przycisk Plus --}}
             <button type="button"
                 @click="increment()"
-                class="px-4 py-2 hover:bg-secondary-50 transition-colors text-primary font-bold text-lg leading-none cursor-pointer h-full flex items-center justify-center border-0 bg-transparent min-w-[40px]">
+                class="px-4 py-2 hover:bg-secondary transition-colors text-primary font-bold text-lg leading-none cursor-pointer h-full flex items-center justify-center border-0 bg-transparent min-w-[40px]">
                 +
             </button>
         </div>

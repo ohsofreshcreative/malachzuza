@@ -34,6 +34,10 @@ class Video extends Block
 			->addGroup('g_video', ['label' => ''])
 
 			->addText('header', ['label' => 'Tytuł'])
+			->addLink('button', [
+				'label' => 'Przycisk',
+				'return_format' => 'array',
+			])
 			->addSelect('source_type', [
 				'label' => 'Źródło wideo',
 				'choices' => [

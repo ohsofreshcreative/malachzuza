@@ -28,6 +28,6 @@ if ( ! $short_description ) {
 }
 
 ?>
-<div class="woocommerce-product-details__short-description border-b border-primary-lighter py-6 mb-6">
+<div class="woocommerce-product-details__short-description border-b border-secondary py-6 mb-6">
 	<?php echo $short_description; // WPCS: XSS ok. ?>
 </div>

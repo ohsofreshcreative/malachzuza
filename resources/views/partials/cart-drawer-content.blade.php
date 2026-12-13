@@ -10,7 +10,7 @@
     </div>
 @else
     <!-- Stan: Produkty w koszyku -->
-    <div class="flex-1 overflow-y-auto divide-y divide-gray-100 px-6 py-4 space-y-4 custom-scrollbar">
+    <div class="flex-1 overflow-y-auto divide-y divide-primary/25 px-6 py-4 space-y-4 custom-scrollbar">
         @foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item)
             @php
                 $_product   = apply_filters('woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key);

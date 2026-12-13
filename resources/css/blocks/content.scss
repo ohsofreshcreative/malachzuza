@@ -1,4 +1,43 @@
+/*--- HERO - duży obraz wychodzący do lewej krawędzi ekranu ---*/
+
+.b-content--hero {
+	.__header,
+	ol {
+		line-height: 1.22;
+	}
+
+	ol {
+		list-style-position: inside;
+		margin-bottom: 0 !important;
+		padding-left: 0 !important;
+
+		> li {
+			margin-bottom: 0 !important;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.order1 {
+			--bleed: min(33%, max(0px, calc((100vw - 1376px) / 2)));
+			width: calc(100% + var(--bleed));
+			margin: -72px 0 -72px calc(-1 * var(--bleed));
+		}
+	}
+}
+
 .b-content {
+	.__title {
+		font-weight: 700;
+	}
+
+	.__header {
+		font-weight: 400;
+
+		strong {
+			font-weight: 700;
+		}
+	}
+
 	.__txt {
 		a {
 			text-decoration: underline !important;

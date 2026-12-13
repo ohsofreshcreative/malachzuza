@@ -10,8 +10,8 @@ class SectionClasses
 			'none' => 'Brak (domyślne)',
 			'section-white' => 'Białe',
 			'section-light' => 'Jasne',
-			'section-primary' => 'Niebieskie',
-			'section-secondary' => 'Różowe',
+			'section-primary' => 'Jasny akcent',
+			'section-secondary' => 'Grafitowe',
 			'section-gradient' => 'Gradient',
 			'section-dark' => 'Ciemne',
 		];

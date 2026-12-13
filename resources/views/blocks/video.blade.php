@@ -10,8 +10,22 @@
 	])>
 
 	<div class="__wrapper c-main">
-		@if (!empty($g_video['header']))
-		<h2 data-gsap-element="header" class="mb-10 text-center">{{ $g_video['header'] }}</h2>
+		@if (!empty($g_video['header']) || !empty($g_video['button']))
+		<div class="__top flex flex-col lg:flex-row lg:items-end lg:justify-between lg:gap-6 m-img">
+			@if (!empty($g_video['header']))
+			<h2 data-gsap-element="header" class="text-h1 lg:w-1/2">{{ $g_video['header'] }}</h2>
+			@endif
+
+			@if (!empty($g_video['button']))
+			<x-button
+				:href="$g_video['button']['url']"
+				variant="primary"
+				class="max-lg:m-btn"
+				data-gsap-element="btn">
+				{{ $g_video['button']['title'] }}
+			</x-button>
+			@endif
+		</div>
 		@endif
 
 		@if ($source_type === 'youtube' && !empty($youtube_embed_url))

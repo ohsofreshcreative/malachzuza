@@ -31,7 +31,7 @@ $product_tabs = apply_filters('woocommerce_product_tabs', array());
 
 if (! empty($product_tabs)) : ?>
 
-	<div class="woocommerce-tabs wc-tabs-wrapper bg-white border-1 border-secondary-100 rounded-3xl p-6 mb-6" data-tabs>
+	<div class="woocommerce-tabs wc-tabs-wrapper bg-background-dark border-1 border-secondary rounded-3xl p-6 mb-6" data-tabs>
 		<ul class="tabs wc-tabs" role="tablist">
 			<?php foreach ($product_tabs as $key => $product_tab) : ?>
 				<li role="presentation" class="<?php echo esc_attr($key); ?>_tab" id="tab-title-<?php echo esc_attr($key); ?>">

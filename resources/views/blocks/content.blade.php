@@ -1,9 +1,14 @@
+@php
+$isHero = !empty($g_content['logo']);
+@endphp
+
 <!--- content -->
 
 <section
 	data-gsap-anim="section"
 	@if(!empty($section_id)) id="{{ $section_id }}" @endif
 	@class([ 'b-content relative -smt overflow-hidden' ,
+	'b-content--hero' => $isHero,
 	$sectionClass=> filled($sectionClass),
 	$section_class => filled($section_class),
 	$background => filled($background) && $background !== 'none',
@@ -11,28 +16,44 @@
 
 	<div class="__wrapper c-main relative">
 
-		<div class="__col grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-20">
-			<div class="__img order1 relative" data-gsap-element="img">
+		<div @class([
+			'__col grid grid-cols-1 items-center gap-8',
+			'lg:grid-cols-5 lg:gap-0' => $isHero,
+			'lg:grid-cols-2 lg:gap-20' => !$isHero,
+		])>
+			<div @class(['__img order1 relative', 'lg:col-span-3' => $isHero])>
 				@if (!empty($g_content['image']))
 				<x-picture
 					data-gsap-element="img"
 					:image="$g_content['image']"
 					:figureClass="'__img h-full'"
-					class="w-full object-cover radius max-h-[600px]" />
+					class="w-full object-contain" />
 				@if ($bgshape)
 				<span class="__shape" aria-hidden="true"></span>
 				@endif
 				@endif
 			</div>
 
-			<div data-gsap-element="content" class="__content order2">
-				<p class="__title">{{ $g_content['title'] }}</p>
-				<h2 class="text-h4">{!! $g_content['header'] !!}</h2>
+			<div data-gsap-element="content" @class(['__content order2', 'lg:col-span-2' => $isHero])>
+				@if (!empty($g_content['title']))
+				<p class="__title text-h6 uppercase m-title">{{ $g_content['title'] }}</p>
+				@endif
 
-				<div class="m-header __txt">
+				@if ($isHero)
+				<h1>
+					<img class="block w-44" src="{{ $g_content['logo']['url'] }}" alt="{{ $g_content['logo']['alt'] ?? '' }}">
+				</h1>
+				@endif
+
+				@if (!empty($g_content['header']))
+				<h2 @class(['__header text-h6', 'm-btn' => $isHero])>{!! $g_content['header'] !!}</h2>
+				@endif
+
+				@if (!empty($g_content['text']))
+				<div @class(['__txt', 'm-header' => !empty($g_content['header'])])>
 					{!! $g_content['text'] !!}
 				</div>
-
+				@endif
 
 				@if (!empty($g_content['hint']))
 				<div class="__hint flex items-center radius bg-primary-lighter border border-dashed border-primary p-6 gap-4 mt-6">
